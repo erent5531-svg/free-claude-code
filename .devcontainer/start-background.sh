@@ -10,6 +10,7 @@ if [[ "${CODESPACES:-}" != "true" ]]; then
 fi
 
 export FCC_ALLOW_CODESPACES_ADMIN=true
+export GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN="${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
 export FCC_OPEN_BROWSER=false
 export HOST=0.0.0.0
 export PORT=8082
