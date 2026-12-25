@@ -1,0 +1,41 @@
+{
+  "name": "Free Claude Code (iPhone)",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "forwardPorts": [
+    8082
+  ],
+  "portsAttributes": {
+    "8082": {
+      "label": "Free Claude Code Admin",
+      "visibility": "private",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ]
+    }
+  },
+  "remoteEnv": {
+    "FCC_ALLOW_CODESPACES_ADMIN": "true",
+    "GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN": "app.github.dev",
+    "FCC_OPEN_BROWSER": "false",
+    "HOST": "0.0.0.0",
+    "PORT": "8082"
+  },
+  "postStartCommand": "bash .devcontainer/start-background.sh",
+  "waitFor": "postCreateCommand"
+}

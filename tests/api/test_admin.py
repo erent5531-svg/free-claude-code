@@ -205,6 +205,9 @@ def _clear_process_config(monkeypatch: pytest.MonkeyPatch) -> None:
         "GITHUB_MODELS_TOKEN",
         "HOST",
         "PORT",
+        "CODESPACES",
+        "FCC_ALLOW_CODESPACES_ADMIN",
+        "GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN",
         "FCC_OPEN_BROWSER",
         "VOICE_NOTE_ENABLED",
         "WHISPER_DEVICE",
@@ -245,6 +248,37 @@ def test_admin_page_is_loopback_only(
     assert _local_client(app).get(path).status_code == 200
     remote_client = TestClient(app, client=("203.0.113.10", 50000))
     assert remote_client.get(path).status_code == 403
+
+
+def test_admin_page_allows_opted_in_codespaces_forwarding_only(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    _set_home(monkeypatch, tmp_path)
+    monkeypatch.setenv("CODESPACES", "true")
+    monkeypatch.setenv("FCC_ALLOW_CODESPACES_ADMIN", "true")
+    monkeypatch.setenv("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
+    app = create_test_app()
+
+    forwarded = TestClient(
+        app,
+        base_url="https://sample-codespace-8082.app.github.dev",
+        client=("10.0.0.8", 50000),
+    )
+    assert forwarded.get("/admin").status_code == 200
+    cross_origin = forwarded.get(
+        "/admin", headers={"origin": "https://attacker.example"}
+    )
+    assert cross_origin.status_code == 403
+
+    lookalike = TestClient(
+        app,
+        base_url="https://sample-codespace-8082.app.github.dev.attacker.example",
+        client=("10.0.0.8", 50000),
+    )
+    assert lookalike.get("/admin").status_code == 403
+
+    monkeypatch.setenv("FCC_ALLOW_CODESPACES_ADMIN", "false")
+    assert forwarded.get("/admin").status_code == 403
 
 
 def test_admin_page_uses_installed_version(

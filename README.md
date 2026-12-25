@@ -45,6 +45,8 @@
 
 Free-tier availability and limits are controlled by each provider and may change.
 
+> **Using an iPhone without a local computer?** Follow the [GitHub Codespaces iPhone setup guide](IPHONE_CODESPACES.md) for a private browser-based workspace.
+
 <div align="center">
   <img src="assets/pic.png" alt="Claude Code running with Free Claude Code" width="700">
   <p><em>Claude Code running with FCC.</em></p>
