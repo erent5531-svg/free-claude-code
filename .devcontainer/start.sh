@@ -35,4 +35,4 @@ fi
 
 echo "Starting Free Claude Code on private Codespaces port 8082..."
 echo "Keep this terminal running while using the browser UI."
-exec uv run --locked --python 3.14.10 fcc-server
+exec uv run --locked --no-dev --python 3.14.10 fcc-server
