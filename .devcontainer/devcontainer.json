@@ -31,6 +31,7 @@
   },
   "remoteEnv": {
     "FCC_ALLOW_CODESPACES_ADMIN": "true",
+    "GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN": "app.github.dev",
     "FCC_OPEN_BROWSER": "false",
     "HOST": "0.0.0.0",
     "PORT": "8082"
