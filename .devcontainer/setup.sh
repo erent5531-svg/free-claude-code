@@ -15,7 +15,7 @@ fi
 export PATH="$HOME/.local/bin:$PATH"
 
 uv python install 3.14.10
-uv sync --locked --python 3.14.10
+uv sync --locked --no-dev --python 3.14.10
 npm install --global @openai/codex
 
 echo
