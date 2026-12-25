@@ -83,7 +83,7 @@ regional availability, and terms can change.
   `npm install --global @openai/codex`, then restart FCC.
 - **No models appear:** Connect a provider and apply an available model in
   Admin → Providers.
-- **Server is stopped:** Run `bash .devcontainer/start.sh` in the terminal.
+- **Server is stopped:** Run `bash .devcontainer/start-background.sh` in the terminal.
 
 This guide does not deploy a permanent public server. Codespaces is a
 development workspace and may stop when idle or when its usage allowance ends.
